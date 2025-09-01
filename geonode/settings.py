@@ -187,7 +187,7 @@ USE_L10N = ast.literal_eval(os.getenv("USE_I18N", "True"))
 
 # Language code for this installation. All choices can be found here:
 # http://www.i18nguy.com/unicode/language-identifiers.html
-LANGUAGE_CODE = os.getenv("LANGUAGE_CODE", "en")
+LANGUAGE_CODE = 'pt-br'
 
 _DEFAULT_LANGUAGES = """(
     ('af', 'Afrikaans'),
@@ -224,7 +224,11 @@ _DEFAULT_LANGUAGES = """(
     ('sk', 'Slovensky'),
 )"""
 
-LANGUAGES = ast.literal_eval(os.getenv("LANGUAGES", _DEFAULT_LANGUAGES))
+#LANGUAGES = ast.literal_eval(os.getenv("LANGUAGES", _DEFAULT_LANGUAGES))
+LANGUAGES = [
+    ('pt-br', 'Português do Brasil'),
+    ('en', 'English'),
+]
 
 EXTRA_LANG_INFO = {
     "am": {
@@ -1552,11 +1556,8 @@ if GEONODE_CLIENT_LAYER_PREVIEW_LIBRARY == "mapstore":
     MAPSTORE_BASELAYERS_SOURCES = os.environ.get("MAPSTORE_BASELAYERS_SOURCES", {})
 
     MAPSTORE_DEFAULT_LANGUAGES = (
-        ("de-de", "Deutsch"),
         ("en-us", "English"),
-        ("es-es", "Español"),
-        ("fr-fr", "Français"),
-        ("it-it", "Italiano"),
+        ("pt-br", "Portugues (Brasil)"),
     )
 
     if os.getenv("LANGUAGES"):
@@ -2339,7 +2340,16 @@ DATABASE_ROUTERS = ["importer.db_router.DatastoreRouter"]
 
 SIZE_RESTRICTED_FILE_UPLOAD_ELEGIBLE_URL_NAMES += ("importer_upload",)
 
-IMPORTER_HANDLERS = ast.literal_eval(os.getenv("IMPORTER_HANDLERS", "[]"))
+IMPORTER_HANDLERS = os.getenv('IMPORTER_HANDLERS', [
+    'importer.handlers.gpkg.handler.GPKGFileHandler',
+    'importer.handlers.geojson.handler.GeoJsonFileHandler',
+    'importer.handlers.shapefile.handler.ShapeFileHandler',
+    'importer.handlers.kml.handler.KMLFileHandler',
+    'importer.handlers.csv.handler.CSVFileHandler',
+    'importer.handlers.geotiff.handler.GeoTiffFileHandler',
+    'importer.handlers.xml.handler.XMLFileHandler',
+    'importer.handlers.sld.handler.SLDFileHandler'
+])
 
 INSTALLED_APPS += ("geonode.facets",)
 GEONODE_APPS += ("geonode.facets",)

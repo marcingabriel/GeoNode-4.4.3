@@ -6839,3 +6839,31 @@ msgstr "Argumentos de palavra-chave codificados em JSON (Exemplo: {\"argumento\"
 
 #~ msgid "you"
 #~ msgstr "you"
+
+#METADADOS TRANSLATION
+
+# Licenças
+msgid "Public Domain (PD)"
+msgstr "Domínio Público (DP)"
+
+
+# Restrições
+msgid "formal permission to do something"
+msgstr "permissão formal para fazer algo"
+
+# Tipos de representação espacial
+msgid "vector data is used to represent geographic data"
+msgstr "dados vetoriais são usados para representar dados geográficos"
+
+# Tipos de dados
+msgid "Vector Data"
+msgstr "Dados Vetoriais"
+
+msgid "Boundaries"
+msgstr "Limites territoriais"
+
+# Licença adicional
+msgid "Not Specified"
+msgstr "Não Especificado"
+
+
